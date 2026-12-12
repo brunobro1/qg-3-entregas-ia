@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste de 60s — Quanto Custa a 4ª Tarefa Que Quebra Seu Dia (QG de 3 Entregas)?</title>
+  <style>
+    :root { --bg:#070b12; --card:#101826; --hover:#182336; --bd:#203048; --txt:#f1f5f9; --mut:#94a3b8; --acc:#10b981; --acc2:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:radial-gradient(circle at top,#0f2920 0%,var(--bg) 55%); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px 48px; line-height:1.55; }
+    .wrap { width:100%; max-width:680px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:13px; color:var(--mut); }
+    .badge { background:rgba(16,185,129,.14); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); padding:4px 10px; border-radius:999px; font-weight:700; font-size:12px; }
+    .track { width:100%; height:7px; background:#1a2434; border-radius:999px; overflow:hidden; margin-bottom:22px; }
+    .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .35s ease; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:26px 22px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+    h1 { font-size:25px; line-height:1.25; margin-bottom:12px; }
+    h2 { font-size:20px; line-height:1.3; margin-bottom:12px; }
+    p.lead { color:var(--mut); font-size:15px; margin-bottom:18px; }
+    .hero-img { width:100%; border-radius:12px; margin-bottom:18px; border:1px solid var(--bd); display:block; }
+    .opts { display:grid; gap:11px; margin-top:14px; }
+    .opt { width:100%; text-align:left; background:#141f30; border:1px solid var(--bd); color:var(--txt); padding:14px 16px; border-radius:12px; font-size:15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .opt:hover { background:var(--hover); border-color:var(--acc); }
+    .btn { display:inline-block; width:100%; text-align:center; background:linear-gradient(135deg,var(--acc),#059669); color:#03150e; font-weight:800; font-size:16px; padding:16px 20px; border-radius:12px; border:none; cursor:pointer; text-decoration:none; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+    @media (max-width:560px) { .grid3 { grid-template-columns:1fr; } }
+    .m { background:#0c131f; border:1px solid var(--bd); border-radius:12px; padding:14px; text-align:center; }
+    .m .v { font-size:22px; font-weight:900; color:#34d399; }
+    .m .v.red { color:#f87171; }
+    .m .l { font-size:12px; color:var(--mut); margin-top:4px; }
+    .box { background:rgba(16,185,129,.08); border:1px solid rgba(16,185,129,.3); border-radius:12px; padding:16px; margin:16px 0 20px; font-size:14px; }
+    .box ul { margin:10px 0 0 18px; color:#d1fae5; }
+    .box li { margin-bottom:6px; }
+    .hidden { display:none; }
+    .disc { margin-top:16px; font-size:12px; color:var(--mut); text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top"><span class="badge">Diagnóstico QG de 3 Entregas • 60s</span><span id="stepLbl">Início</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+
+    <div class="card" id="sIntro">
+      <img class="hero-img" src="criativos/capa-tres-entregas.jpg" alt="Cartão 1. Proposta 2. Entrega 3. Revisão 4. Finalização riscada R$ 203" />
+      <h1>Você abre 40 abas de IA por dia, trabalha 10 horas e fecha a sexta sentindo que nada andou?</h1>
+      <p class="lead">O problema não é falta de prompt — é tentar fazer 9 coisas ao mesmo tempo sem teto diário. Descubra em 60 segundos <strong>quanto a 4ª tarefa custa no seu mês</strong> e como travar seu dia em 3 entregas reais com IA.</p>
+      <button class="btn" onclick="startQ()">Calcular Custo da Minha 4ª Tarefa →</button>
+      <p class="disc">100% gratuito · Sem promessa de renda automática — sistema real de execução diária.</p>
+    </div>
+
+    <div class="card hidden" id="sQ">
+      <h2 id="qTitle"></h2>
+      <p class="lead" id="qSub"></p>
+      <div class="opts" id="qOpts"></div>
+    </div>
+
+    <div class="card hidden" id="sRes">
+      <span class="badge" id="rBadge">Diagnóstico pronto</span>
+      <h1 id="rTitle" style="margin-top:12px;"></h1>
+      <p class="lead" id="rLead"></p>
+      <div class="grid3">
+        <div class="m"><div class="v red" id="rCusto">R$ 203/dia</div><div class="l">Custo da 4ª tarefa</div></div>
+        <div class="m"><div class="v" id="rMes">R$ 4.466</div><div class="l">Vazamento mensal</div></div>
+        <div class="m"><div class="v" id="rTeto">3 entregas</div><div class="l">Teto diário QG</div></div>
+      </div>
+      <div class="box">
+        <strong>Seu protocolo imediato no QG de 3 Entregas:</strong>
+        <ul id="rBullets"></ul>
+      </div>
+      <a id="ctaBtn" class="btn" href="oferta.html">Ver Meu QG de 3 Entregas + App Offline (R$ 67 único) →</a>
+      <p class="disc">Pagamento único · Acesso vitalício offline · Garantia incondicional de 7 dias.</p>
+    </div>
+  </div>
+  <script>
+    const qs = [
+      { t: "1. Quantas prioridades você tenta encaixar em um único dia de trabalho?", s: "Acima de 3 entregas reais, o custo de troca de contexto explode.", o: [
+        { txt: "Lista infinita (8 a 15 itens) — termino o dia frustrado", mult: 3 },
+        { txt: "5 a 7 tarefas, mas sempre surgem urgências no WhatsApp", mult: 2.5 },
+        { txt: "Tento focar em 3, mas acabo aceitando a 4ª sem cobrar ou priorizar", mult: 2 }
+      ]},
+      { t: "2. Como você usa ChatGPT / Claude / IA hoje no seu trabalho?", s: "Prompt solto em aba nova toda vez gera retrabalho.", o: [
+        { txt: "Reescrevo tudo do zero em 30 abas soltas toda semana", mult: 1.2 },
+        { txt: "Salvei alguns prompts no bloco de notas mas quase nunca acho", mult: 1.1 },
+        { txt: "Quero um QG offline limpo com fichas prontas que padronizem minhas 3 entregas", mult: 1.0 }
+      ]},
+      { t: "3. Qual o valor aproximado da sua hora técnica / comercial?", s: "Usamos para mostrar o preço real de aceitar a 4ª tarefa.", o: [
+        { txt: "Cerca de R$ 50/hora", vh: 50 },
+        { txt: "Cerca de R$ 100/hora", vh: 100 },
+        { txt: "R$ 150/hora ou mais", vh: 150 }
+      ]}
+    ];
+    let i = 0, vh = 100, mult = 2;
+    function startQ() { document.getElementById('sIntro').classList.add('hidden'); document.getElementById('sQ').classList.remove('hidden'); render(); }
+    function render() {
+      const q = qs[i];
+      document.getElementById('fill').style.width = Math.round(((i + 1) / (qs.length + 1)) * 100) + '%';
+      document.getElementById('stepLbl').textContent = `Pergunta ${i + 1} de ${qs.length}`;
+      document.getElementById('qTitle').textContent = q.t; document.getElementById('qSub').textContent = q.s;
+      const box = document.getElementById('qOpts'); box.innerHTML = '';
+      q.o.forEach(op => {
+        const b = document.createElement('button'); b.className = 'opt';
+        b.innerHTML = `<span>${op.txt}</span><span style="color:#34d399;font-weight:800;">→</span>`;
+        b.onclick = () => { if (op.vh) vh = op.vh; if (op.mult) mult = op.mult; i++; if (i < qs.length) render(); else showRes(); };
+        box.appendChild(b);
+      });
+    }
+    function showRes() {
+      document.getElementById('sQ').classList.add('hidden'); document.getElementById('sRes').classList.remove('hidden');
+      document.getElementById('fill').style.width = '100%'; document.getElementById('stepLbl').textContent = 'Resultado pronto';
+      const dia = Math.round(vh * mult);
+      const mes = dia * 22;
+      document.getElementById('rCusto').textContent = `R$ ${dia}/dia`;
+      document.getElementById('rMes').textContent = `R$ ${mes.toLocaleString('pt-BR')}`;
+      document.getElementById('rTitle').textContent = `Aceitar a 4ª tarefa no improviso está custando ~R$ ${dia}/dia (R$ ${mes.toLocaleString('pt-BR')}/mês) da sua margem.`;
+      document.getElementById('rLead').textContent = 'O QG de 3 Entregas trava seu dia em 3 entregas fechadas, calcula o preço real da 4ª tarefa na hora e padroniza seus fluxos com IA sem precisar de Notion pesado.';
+      document.getElementById('rBullets').innerHTML = [
+        'Travar sua manhã em 3 entregas reais no App Offline (zero login, abre em 1 segundo).',
+        'Mostrar o custo em R$ toda vez que tentar encaixar uma 4ª tarefa fora de escopo.',
+        'Usar fichas prontas de IA (propostas, SOPs, revisões e e-mails) sem reescrever do zero.'
+      ].map(x => `<li>${x}</li>`).join('');
+      document.getElementById('ctaBtn').href = `oferta.html?dia=${dia}&mes=${mes}`;
+    }
+  </script>
+</body>
+</html>

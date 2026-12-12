@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QG de 3 Entregas — Comando Operacional de IA Sem Notion Pesado</title>
+<style>
+  :root { --bg:#070b12; --card:#101826; --card2:#0b111c; --bd:#1e2d42; --txt:#f8fafc; --mut:#94a3b8; --acc:#10b981; --acc2:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.62; }
+  .quiz-banner { display:none; background:linear-gradient(90deg,#064e3b,#0f2922); border-bottom:1px solid #10b981; padding:12px 16px; text-align:center; font-size:14px; color:#d1fae5; }
+  .quiz-banner strong { color:#6ee7b7; }
+  .hero { background:radial-gradient(circle at top,#0f2e22,#070b12 72%); padding:52px 20px 44px; text-align:center; border-bottom:1px solid var(--bd); }
+  .box { max-width:940px; margin:0 auto; padding:24px 20px; }
+  .badge { display:inline-block; background:#064e3b; color:#6ee7b7; padding:5px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.4px; margin-bottom:14px; }
+  h1 { font-size:clamp(28px,4.2vw,42px); line-height:1.15; margin:0 0 14px; }
+  h2 { font-size:26px; line-height:1.25; margin:0 0 12px; }
+  .sub { font-size:18px; color:#cbd5e1; max-width:760px; margin:0 auto 24px; }
+  .cta { display:inline-block; background:var(--acc); color:#03150e; font-weight:900; padding:16px 34px; border-radius:12px; text-decoration:none; font-size:17px; box-shadow:0 8px 28px rgba(16,185,129,.25); }
+  .cta-sec { display:inline-block; background:transparent; color:#86efac; border:1px solid #10b981; font-weight:700; padding:12px 22px; border-radius:10px; text-decoration:none; font-size:14px; margin-left:10px; }
+  .hero-img { width:100%; max-width:880px; border-radius:16px; border:1px solid var(--bd); display:block; margin:0 auto 22px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:24px; margin-bottom:20px; }
+  .calc-box { background:#0b131e; border:1px solid #10b98155; border-radius:14px; padding:20px; margin-top:14px; }
+  .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; align-items:center; }
+  .calc-stat { background:#101a28; border:1px solid var(--bd); border-radius:10px; padding:14px; text-align:center; }
+  .calc-stat .num { font-size:26px; font-weight:900; color:#4ade80; }
+  .calc-stat .num.red { color:#f87171; }
+  .price-box { background:linear-gradient(135deg,#0c2217,#101826); border:2px solid #10b981; border-radius:18px; padding:32px 24px; text-align:center; margin-bottom:20px; }
+  .price { font-size:48px; font-weight:900; color:var(--acc2); margin:6px 0; }
+  .faq details { background:var(--card2); border:1px solid var(--bd); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .faq summary { cursor:pointer; font-weight:700; }
+  .faq p { margin:10px 0 0; color:var(--mut); font-size:14px; }
+  .teto { font-size:12px; color:var(--mut); margin-top:16px; max-width:740px; margin-left:auto; margin-right:auto; }
+</style>
+</head>
+<body>
+  <div class="quiz-banner" id="quizBanner"></div>
+  <section class="hero">
+    <div class="box">
+      <span class="badge">PAGAMENTO ÚNICO · APP QG OFFLINE + MANUAL EDITORIAL + 30 FICHAS IA</span>
+      <h1>Trave Seu Dia em 3 Entregas Reais — e Veja o Preço da 4ª Antes de Dizer "Sim"</h1>
+      <p class="sub">Chega de templates lentos de Notion que ninguém abre e 40 abas de chat de IA repetindo o mesmo prompt. O <strong>QG de 3 Entregas</strong> roda offline em 1 clique, protege seu piso de hora e transforma IA em fluxo executivo de entrega diária.</p>
+      <img src="criativos/capa-tres-entregas.jpg" alt="Cartão 1. Proposta 2. Entrega 3. Revisão 4. Finalização riscada R$ 203" class="hero-img">
+      <div>
+        <a href="https://pay.kiwify.com.br/GG0kQys" target="_blank" rel="noopener" class="cta">QUERO ACESSO VITALÍCIO POR R$ 67 →</a>
+        <a href="index.html" class="cta-sec">Calcular Custo da 4ª Tarefa (60s) →</a>
+      </div>
+      <p style="color:var(--mut);font-size:13px;margin-top:12px;">Acesso imediato · Pagamento único · Garantia incondicional de 7 dias</p>
+    </div>
+  </section>
+
+  <div class="box">
+    <div class="card">
+      <h2>Simulador: quanto custa aceitar tarefas extras fora das suas 3 entregas?</h2>
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div>
+            <label style="font-size:13px;color:var(--mut);display:block;margin-bottom:4px;">Seu piso de hora (R$/h): <strong id="qVhLbl" style="color:#fff;">R$ 85</strong></label>
+            <input type="range" id="qVh" min="30" max="300" step="5" value="85" style="width:100%;" oninput="calcQg()">
+            <label style="font-size:13px;color:var(--mut);display:block;margin:10px 0 4px;">Horas desviadas por dia com a 4ª tarefa/interrupções: <strong id="qHLbl" style="color:#fff;">2,4h</strong></label>
+            <input type="range" id="qH" min="0.5" max="5" step="0.2" value="2.4" style="width:100%;" oninput="calcQg()">
+          </div>
+          <div class="calc-stat">
+            <div class="num red" id="qDia">R$ 204/dia</div>
+            <div style="font-size:12px;color:var(--mut);">Preço escondido da 4ª tarefa</div>
+          </div>
+          <div class="calc-stat">
+            <div class="num" id="qMes">R$ 4.488/mês</div>
+            <div style="font-size:12px;color:var(--mut);">Custo acumulado em 22 dias úteis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>O que você recebe imediatamente</h2>
+      <ul>
+        <li><strong>App QG de 3 Entregas (Offline):</strong> trava seu dia em 3 entregas concretas, calcula automaticamente o preço em R$ da 4ª tarefa e registra sua semana sem precisar de conta nem internet.</li>
+        <li><strong>Manual Editorial Completo em PDF (Edição v3):</strong> Método dos 3 Baldes, Regra dos 15 min de Segunda, Piso de Hora e Protocolo de Fluxo com IA sem retrabalho.</li>
+        <li><strong>Planilha Operacional Semanal (.csv):</strong> pronta para Excel e Google Sheets.</li>
+      </ul>
+    </div>
+
+    <div class="price-box" id="oferta">
+      <span class="badge">OFERTA DE LANÇAMENTO · PAGAMENTO ÚNICO</span>
+      <h2 style="margin:6px 0;">QG de 3 Entregas + App Offline + Manual Editorial v3</h2>
+      <div class="price">R$ 67,00</div>
+      <p style="margin:0 0 18px;color:#cbd5e1;">Sem mensalidade · Garantia incondicional de 7 dias</p>
+      <p style="font-size:14px;color:#86efac;margin-bottom:20px;"><strong>Order Bump opcional (+ R$ 27,00):</strong> 30 Fichas &amp; Prompts Prontos para Colar no Chat (Clientes, SOPs e Agentes de IA) em PDF Editorial.</p>
+      <a href="https://pay.kiwify.com.br/GG0kQys" target="_blank" rel="noopener" class="cta">GARANTIR ACESSO NA KIWIFY (R$ 67) →</a>
+      <p class="teto"><strong>Aviso transparente:</strong> Sistema prático de organização operacional e produtividade com IA. Sem promessa de faturamento automático.</p>
+    </div>
+
+    <div class="card faq">
+      <h2>Perguntas Frequentes</h2>
+      <details><summary>Preciso assinar Notion ou ChatGPT pago?</summary><p>Não. O App QG roda 100% offline no navegador e os prompts funcionam tanto em versões gratuitas quanto pagas de qualquer IA.</p></details>
+      <details><summary>Como funciona a garantia de 7 dias?</summary><p>Você baixa tudo, testa o QG durante 1 semana inteira e, se não devolver clareza ao seu dia, pede reembolso integral em 1 clique.</p></details>
+    </div>
+  </div>
+  <script>
+    function calcQg() {
+      const vh = parseFloat(document.getElementById('qVh').value) || 85;
+      const h = parseFloat(document.getElementById('qH').value) || 2.4;
+      const dia = Math.round(vh * h);
+      document.getElementById('qVhLbl').textContent = 'R$ ' + vh;
+      document.getElementById('qHLbl').textContent = h.toFixed(1).replace('.', ',') + 'h';
+      document.getElementById('qDia').textContent = 'R$ ' + dia + '/dia';
+      document.getElementById('qMes').textContent = 'R$ ' + (dia * 22).toLocaleString('pt-BR') + '/mês';
+    }
+    calcQg();
+    (function checkQ() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('dia')) {
+        const b = document.getElementById('quizBanner');
+        b.style.display = 'block';
+        b.innerHTML = `Seu Diagnóstico: a 4ª tarefa está custando <strong>R$ ${p.get('dia')}/dia (R$ ${Number(p.get('mes')).toLocaleString('pt-BR')}/mês)</strong>. Seu QG de 3 Entregas está liberado abaixo.`;
+      }
+    })();
+  </script>
+</body>
+</html>
